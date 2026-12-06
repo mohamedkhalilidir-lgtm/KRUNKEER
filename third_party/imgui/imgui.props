@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <IncludeImGui>true</IncludeImGui>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory);$(MSBuildThisFileDirectory)backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="$(MSBuildThisFileDirectory)imgui.h"/>
+    <ClInclude Include="$(MSBuildThisFileDirectory)imgui_internal.h"/>
+    <ClInclude Include="$(MSBuildThisFileDirectory)imstb_rectpack.h"/>
+    <ClInclude Include="$(MSBuildThisFileDirectory)imstb_textedit.h"/>
+    <ClInclude Include="$(MSBuildThisFileDirectory)imstb_truetype.h"/>
+    <ClInclude Include="$(MSBuildThisFileDirectory)backends\imgui_impl_dx11.h"/>
+    <ClInclude Include="$(MSBuildThisFileDirectory)backends\imgui_impl_win32.h"/>
+    <ClCompile Include="$(MSBuildThisFileDirectory)imgui.cpp"/>
+    <ClCompile Include="$(MSBuildThisFileDirectory)imgui_draw.cpp"/>
+    <ClCompile Include="$(MSBuildThisFileDirectory)imgui_tables.cpp"/>
+    <ClCompile Include="$(MSBuildThisFileDirectory)imgui_widgets.cpp"/>
+    <ClCompile Include="$(MSBuildThisFileDirectory)backends\imgui_impl_dx11.cpp"/>
+    <ClCompile Include="$(MSBuildThisFileDirectory)backends\imgui_impl_win32.cpp"/>
+  </ItemGroup>
+</Project>

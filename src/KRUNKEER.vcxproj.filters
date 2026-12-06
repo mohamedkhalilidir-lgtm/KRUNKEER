@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="app"><UniqueIdentifier>{A0000001-0000-4000-8000-000000000001}</UniqueIdentifier></Filter>
+    <Filter Include="core"><UniqueIdentifier>{A0000002-0000-4000-8000-000000000002}</UniqueIdentifier></Filter>
+    <Filter Include="platform"><UniqueIdentifier>{A0000003-0000-4000-8000-000000000003}</UniqueIdentifier></Filter>
+    <Filter Include="render"><UniqueIdentifier>{A0000004-0000-4000-8000-000000000004}</UniqueIdentifier></Filter>
+    <Filter Include="ui"><UniqueIdentifier>{A0000005-0000-4000-8000-000000000005}</UniqueIdentifier></Filter>
+    <Filter Include="features"><UniqueIdentifier>{A0000006-0000-4000-8000-000000000006}</UniqueIdentifier></Filter>
+    <Filter Include="features\aim"><UniqueIdentifier>{A0000007-0000-4000-8000-000000000007}</UniqueIdentifier></Filter>
+    <Filter Include="features\esp"><UniqueIdentifier>{A0000008-0000-4000-8000-000000000008}</UniqueIdentifier></Filter>
+    <Filter Include="features\radar"><UniqueIdentifier>{A0000009-0000-4000-8000-000000000009}</UniqueIdentifier></Filter>
+    <Filter Include="features\overlay"><UniqueIdentifier>{A0000010-0000-4000-8000-000000000010}</UniqueIdentifier></Filter>
+    <Filter Include="data"><UniqueIdentifier>{A0000011-0000-4000-8000-000000000011}</UniqueIdentifier></Filter>
+    <Filter Include="assets"><UniqueIdentifier>{A0000012-0000-4000-8000-000000000012}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(SolutionDir)src\app\Entry.h">     <Filter>app</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\core\App.h">       <Filter>core</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\core\Config.h">    <Filter>core</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\core\Log.h">       <Filter>core</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\core\Math.h">      <Filter>core</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\core\Time.h">      <Filter>core</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\platform\Hotkeys.h">     <Filter>platform</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\platform\Input.h">       <Filter>platform</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\platform\SystemInfo.h">  <Filter>platform</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\platform\Window.h">      <Filter>platform</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\render\D3D11Device.h">   <Filter>render</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\render\ImGuiLayer.h">    <Filter>render</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\data\MockGameFeed.h">    <Filter>data</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\ui\Theme.h">             <Filter>ui</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\features\esp\EspRenderer.h">   <Filter>features\esp</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\features\aim\AimAssist.h">     <Filter>features\aim</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\features\radar\RadarPanel.h">  <Filter>features\radar</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\features\overlay\OverlayHost.h">  <Filter>features\overlay</Filter></ClInclude>
+    <ClInclude Include="$(SolutionDir)src\features\overlay\ProfilerPanel.h"> <Filter>features\overlay</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(SolutionDir)src\app\main.cpp">                <Filter>app</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\core\Config.cpp">             <Filter>core</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\core\Log.cpp">                <Filter>core</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\core\Math.cpp">               <Filter>core</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\core\App.cpp">                <Filter>core</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\platform\Hotkeys.cpp">        <Filter>platform</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\platform\Input.cpp">          <Filter>platform</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\platform\SystemInfo.cpp">     <Filter>platform</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\platform\Window.cpp">         <Filter>platform</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\render\D3D11Device.cpp">      <Filter>render</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\render\ImGuiLayer.cpp">       <Filter>render</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\data\MockGameFeed.cpp">       <Filter>data</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\ui\Theme.cpp">                <Filter>ui</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\features\esp\EspRenderer.cpp">  <Filter>features\esp</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\features\aim\AimAssist.cpp">    <Filter>features\aim</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\features\radar\RadarPanel.cpp"> <Filter>features\radar</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\features\overlay\OverlayHost.cpp">   <Filter>features\overlay</Filter></ClCompile>
+    <ClCompile Include="$(SolutionDir)src\features\overlay\ProfilerPanel.cpp"> <Filter>features\overlay</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\sample_profile.json"><Filter>assets</Filter></None>
+    <None Include="README.md"/>
+  </ItemGroup>
+</Project>

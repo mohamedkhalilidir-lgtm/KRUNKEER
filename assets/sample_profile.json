@@ -1,0 +1,53 @@
+{
+  "name": "default",
+  "esp": {
+    "enabled": true,
+    "names": true,
+    "box": true,
+    "skeleton": true,
+    "healthBar": true,
+    "showDist": true,
+    "maxDistance": 200.0,
+    "boxColor":    { "r": 0.20, "g": 0.95, "b": 0.30, "a": 0.95 },
+    "nameColor":   { "r": 1.00, "g": 1.00, "b": 1.00, "a": 0.95 },
+    "boneColor":   { "r": 0.95, "g": 0.95, "b": 0.95, "a": 0.85 },
+    "healthColor": { "r": 0.20, "g": 0.95, "b": 0.30, "a": 0.95 },
+    "distColor":   { "r": 0.85, "g": 0.85, "b": 0.85, "a": 0.85 }
+  },
+  "aim": {
+    "enabled": true,
+    "showFovCircle": true,
+    "fovPixels": 120.0,
+    "smoothing": 6.0,
+    "sensitivity": 1.0,
+    "targetBone": 0,
+    "fovColor": { "r": 0.95, "g": 0.80, "b": 0.20, "a": 0.95 }
+  },
+  "radar": {
+    "enabled": true,
+    "range": 60.0,
+    "posX": 24.0,
+    "posY": 24.0,
+    "radiusPx": 120.0,
+    "rotateWithCamera": true,
+    "bgColor":     { "r": 0.05, "g": 0.05, "b": 0.08, "a": 0.70 },
+    "borderColor": { "r": 0.85, "g": 0.85, "b": 0.85, "a": 0.95 },
+    "selfColor":   { "r": 0.20, "g": 0.85, "b": 1.00, "a": 1.00 },
+    "enemyColor":  { "r": 0.95, "g": 0.30, "b": 0.30, "a": 1.00 },
+    "friendColor": { "r": 0.30, "g": 0.95, "b": 0.45, "a": 1.00 }
+  },
+  "ui": {
+    "showProfiler": true,
+    "showLog": false,
+    "uiScale": 1.0,
+    "windowBg": { "r": 0.05, "g": 0.06, "b": 0.08, "a": 0.90 }
+  },
+  "hotkeys": {
+    "toggleOverlay": 112,
+    "toggleEsp":     113,
+    "toggleAim":     114,
+    "toggleRadar":   115,
+    "toggleUi":      45,
+    "exitApp":       35
+  }
+}

@@ -1,0 +1,44 @@
+# Build output
+build/
+build-*/
+out/
+cmake-build-*/
+obj/
+bin/
+.vs/
+*.user
+*.suo
+
+# CMake / vcpkg
+vcpkg_installed/
+CMakeUserPresets.json
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Binaries and intermediates
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.obj
+*.exp
+*.idb
+*.iobj
+*.ipdb
+*.tlog
+*.log
+
+# ImGui runtime state
+imgui.ini
+imgui*.ini
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.orig
+*.tmp

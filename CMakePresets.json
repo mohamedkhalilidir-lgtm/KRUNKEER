@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "windows-x64",
+      "displayName": "Windows x64 (vcpkg manifest)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "BUILD_KRUNKEER_GUI": "ON",
+        "BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "tests-only",
+      "displayName": "Windows x64, tests only",
+      "inherits": "windows-x64",
+      "binaryDir": "${sourceDir}/build_tests",
+      "cacheVariables": { "BUILD_KRUNKEER_GUI": "OFF" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug",   "configurePreset": "windows-x64", "configuration": "Debug" },
+    { "name": "release", "configurePreset": "windows-x64", "configuration": "Release" },
+    { "name": "tests-debug", "configurePreset": "tests-only", "configuration": "Debug" }
+  ],
+  "testPresets": [
+    { "name": "debug",   "configurePreset": "windows-x64", "configuration": "Debug",   "output": { "outputOnFailure": true } },
+    { "name": "release", "configurePreset": "windows-x64", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "tests-debug", "configurePreset": "tests-only", "configuration": "Debug", "output": { "outputOnFailure": true } }
+  ]
+}

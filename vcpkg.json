@@ -1,0 +1,17 @@
+﻿{
+  "name": "krunkeer",
+  "version-string": "0.2.0",
+  "description": "KRUNKEER - ImGui/DX11 overlay toolkit (analysis-only).",
+  "dependencies": [
+    {
+      "name": "imgui",
+      "features": [
+        "dx11-binding",
+        "win32-binding"
+      ]
+    },
+    "nlohmann-json",
+    "spdlog"
+  ],
+  "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323"
+}
