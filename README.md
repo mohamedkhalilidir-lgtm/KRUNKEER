@@ -142,3 +142,7 @@ Verified with Visual Studio 18 2026 (MSVC 19.44), Windows SDK 10.0.26100,
 CMake 4.4.5, vcpkg manifest mode. Dependencies: `imgui[dx11-binding,
 win32-binding]`, `nlohmann-json`, `spdlog`. DX11 is the
 lowest-common-denominator GPU API.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
