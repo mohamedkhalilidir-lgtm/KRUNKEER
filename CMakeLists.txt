@@ -111,6 +111,7 @@ if(BUILD_TESTS)
         tests/test_aim_smoothing.cpp
         tests/test_radar.cpp
         tests/test_esp_layout.cpp
+        tests/test_overlay_layout.cpp
         tests/test_data_loader.cpp
         tests/test_lifecycle.cpp)
     target_link_libraries(synthetic_tests PRIVATE krunkeer_core krunkeer_features)

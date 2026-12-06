@@ -55,7 +55,7 @@ cmake --build build_tests --config Debug --parallel
 ctest --test-dir build_tests -C Debug --output-on-failure
 ```
 
-The suite prints one green line per test (35 as of this revision) covering
+The suite prints one green line per test (38 as of this revision) covering
 config round-trip and validation, math projections, aim smoothing, radar
 mapping, ESP layout, data-loader behaviour, and the application lifecycle.
 Debug runs also enable the CRT leak checker, so a leak prints a block report

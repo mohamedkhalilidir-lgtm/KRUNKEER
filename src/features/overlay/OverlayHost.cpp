@@ -1,4 +1,5 @@
 #include "features/overlay/OverlayHost.h"
+#include "features/overlay/OverlayLayout.h"
 #include "core/Logger.h"
 #include "ui/Theme.h"
 
@@ -221,13 +222,13 @@ void OverlayHost::drawPremiumShell() {
         ImGui::TextDisabled("Entity markers reflect the current synthetic snapshot");
         const ImVec2 previewMin = ImGui::GetCursorScreenPos();
         const ImVec2 previewSize{ ImGui::GetContentRegionAvail().x, std::max(150.0f, ImGui::GetContentRegionAvail().y - 8.0f) };
-        ImGui::InvisibleButton("EspPreviewCanvas", previewSize);
+        if (isDrawableCanvas(previewSize.x, previewSize.y)) ImGui::InvisibleButton("EspPreviewCanvas", previewSize);
         ImDrawList* draw = ImGui::GetWindowDrawList();
         draw->PushClipRect(previewMin, ImVec2(previewMin.x + previewSize.x, previewMin.y + previewSize.y), true);
         draw->AddRectFilled(previewMin, ImVec2(previewMin.x + previewSize.x, previewMin.y + previewSize.y), IM_COL32(9, 12, 17, 255), 6.0f);
         const auto& players = m_loader.frame().players;
         const float centerY = previewMin.y + previewSize.y * .52f;
-        const float fovRadius = std::clamp(profile.aim.fovPixels / 600.0f * std::min(previewSize.x, previewSize.y) * .42f, 12.0f, std::min(previewSize.x, previewSize.y) * .42f);
+        const float fovRadius = previewFovRadius(profile.aim.fovPixels, previewSize.x, previewSize.y);
         if (profile.aim.showFovCircle) draw->AddCircle(ImVec2(previewMin.x + previewSize.x * .5f, centerY), fovRadius, IM_COL32(240, 162, 55, 190), 48, 1.3f);
         for (std::size_t i = 0; i < players.size(); ++i) {
             if (players[i].isLocal || !profile.esp.enabled) continue;
@@ -266,7 +267,7 @@ void OverlayHost::drawPremiumShell() {
         ImGui::Checkbox("Show radar", &m_t.radar);
         const ImVec2 canvasMin = ImGui::GetCursorScreenPos();
         const ImVec2 canvasSize{ ImGui::GetContentRegionAvail().x, std::max(220.0f, ImGui::GetContentRegionAvail().y - 8.0f) };
-        ImGui::InvisibleButton("RadarCanvas", canvasSize);
+        if (isDrawableCanvas(canvasSize.x, canvasSize.y)) ImGui::InvisibleButton("RadarCanvas", canvasSize);
         auto preview = profile.radar;
         preview.enabled = m_t.radar;
         preview.radiusPx = std::clamp(std::min(canvasSize.x, canvasSize.y) * .38f, 60.0f, 180.0f);
