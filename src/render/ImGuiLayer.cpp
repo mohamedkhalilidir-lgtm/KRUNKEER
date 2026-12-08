@@ -1,4 +1,5 @@
 #include "render/ImGuiLayer.h"
+#include "ui/Theme.h"
 
 #include <imgui.h>
 #include <imgui_impl_win32.h>
@@ -12,6 +13,10 @@ bool ImGuiLayer::initialize(HWND hwnd, D3D11Device& dev) noexcept {
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
     io.DeltaTime = 1.0f / 60.0f;
+
+    // Type first: the atlas is built on the first frame, so faces must be
+    // registered before the backend creates the font texture.
+    ui::loadFonts();
 
     // Style is set by ui::Theme.
     if (!ImGui_ImplWin32_Init(hwnd)) {

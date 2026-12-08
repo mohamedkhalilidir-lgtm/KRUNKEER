@@ -55,8 +55,11 @@ public:
 
 private:
     void handleHotkey(platform::Action a);
-    void drawOverlay();
-    void drawSettingsControls();
+    // `target` selects the draw list the live pass paints into. When the shell
+    // is open the host hands over the background list so HUD graphics sit
+    // behind the panels instead of bleeding through them.
+    void drawOverlay(ImDrawList* target = nullptr);
+    void drawSettingsControls(int group);
     void drawPremiumShell();
 
     core::App&           m_app;
@@ -70,6 +73,8 @@ private:
     platform::SystemInfo   m_sys;
 
     int   m_page      = 0;
+    int   m_subTab[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    char  m_navFilter[32]{};
     float m_dtSeconds = 1.0f / 60.0f;
     Vec2  m_smoothedCursor{ 0.0f, 0.0f };
 

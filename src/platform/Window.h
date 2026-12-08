@@ -62,6 +62,10 @@ private:
     std::uint32_t m_width = 0, m_height = 0;
     bool m_transparent = false;
     bool m_shouldExit  = false;
+    // Caption theming is re-applied once the window is live; DWM overwrites
+    // attributes set before it has composed the first frame.
+    bool m_captionThemed = false;
+    core::Logger* m_log = nullptr;
     ResizeFn m_onResize;
 };
 

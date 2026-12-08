@@ -82,8 +82,8 @@ EspFrame build(const data::MockGameFeed& feed,
     return out;
 }
 
-void render(const EspFrame& frame, const core::EspSettings& s) noexcept {
-    ImDrawList* dl = ImGui::GetForegroundDrawList();
+void render(const EspFrame& frame, const core::EspSettings& s, ImDrawList* target) noexcept {
+    ImDrawList* dl = target != nullptr ? target : ImGui::GetForegroundDrawList();
     if (dl == nullptr) return;
 
     // Skeleton link order: head→chest→pelvis + arms/feet.

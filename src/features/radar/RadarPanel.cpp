@@ -45,50 +45,68 @@ void render(const data::MockGameFeed& feed,
     ImDrawList* dl = target != nullptr ? target : ImGui::GetForegroundDrawList();
     if (dl == nullptr) return;
 
-    ImVec4 bg     = ui::ToIm(s.bgColor);
-    ImVec4 border = ui::ToIm(s.borderColor);
-    ImVec2 origin { s.posPixels.x, s.posPixels.y };
-    dl->AddCircleFilled(origin, s.radiusPx,
-                        IM_COL32(bg.x*255, bg.y*255, bg.z*255, bg.w*255), 64);
-    dl->AddCircle(origin, s.radiusPx,
-                  IM_COL32(border.x*255, border.y*255, border.z*255, border.w*255), 64, 1.4f);
+    // The shell owns the radar's palette: the settings still carry their own
+    // colour slots, but the live look is oxblood and gold like everything else.
+    const ui::Palette& p = ui::palette();
+    const ImVec2 origin{ s.posPixels.x, s.posPixels.y };
+    const ImU32 ring   = p.border;
+    const ImU32 cross  = ui::withAlpha(p.border, 150);
+    const ImU32 sweep  = ui::withAlpha(p.gold, 68);
+    const ImU32 self   = p.gold;
+    const ImU32 friendC = p.ok;
+    const ImU32 enemyC  = p.err;
+
+    dl->AddCircleFilled(origin, s.radiusPx, ui::rgba(16, 9, 12), 72);
+    dl->AddCircleFilled(origin, s.radiusPx * .5f, ui::rgba(22, 11, 15), 64);
+    dl->AddCircle(origin, s.radiusPx, ring, 72, 1.3f);
     dl->AddLine(ImVec2(origin.x - s.radiusPx, origin.y),
-                ImVec2(origin.x + s.radiusPx, origin.y),
-                IM_COL32(border.x*255, border.y*255, border.z*255, int(border.w*120)), 1.0f);
+                ImVec2(origin.x + s.radiusPx, origin.y), cross, 1.0f);
     dl->AddLine(ImVec2(origin.x, origin.y - s.radiusPx),
-                ImVec2(origin.x, origin.y + s.radiusPx),
-                IM_COL32(border.x*255, border.y*255, border.z*255, int(border.w*120)), 1.0f);
+                ImVec2(origin.x, origin.y + s.radiusPx), cross, 1.0f);
 
-    // Camera indicator.
-    ImVec4 self = ui::ToIm(s.selfColor);
-    float angle = s.rotateWithCamera ? cam.yawRad : 0.0f;
-    float ax = std::sin(-angle) * (s.radiusPx * 0.35f);
-    float ay = -std::cos(-angle) * (s.radiusPx * 0.35f);
+    // Camera indicator: a compact gold arrow at the centre pointing along the
+    // camera yaw, plus cardinal ticks around the ring.
+    const float angle = s.rotateWithCamera ? cam.yawRad : 0.0f;
+    const float tipLen = s.radiusPx * 0.20f;
+    const float tipW = s.radiusPx * 0.055f;
+    const float dx = std::sin(-angle);
+    const float dy = -std::cos(-angle);
     dl->AddTriangleFilled(
-        ImVec2(origin.x + ax,         origin.y + ay),
-        ImVec2(origin.x - ax + ay*0.4f, origin.y - ay - ax*0.4f),
-        ImVec2(origin.x - ax - ay*0.4f, origin.y - ay + ax*0.4f),
-        IM_COL32(self.x*255, self.y*255, self.z*255, self.w*255));
+        ImVec2(origin.x + dx * tipLen, origin.y + dy * tipLen),
+        ImVec2(origin.x - dy * tipW - dx * tipW * 0.5f,
+               origin.y + dx * tipW - dy * tipW * 0.5f),
+        ImVec2(origin.x + dy * tipW - dx * tipW * 0.5f,
+               origin.y - dx * tipW - dy * tipW * 0.5f), sweep);
 
-    auto drawBlip = [&](Vec3 p, const core::Color4& c, float r = 3.0f, float dirRad = 0.0f) {
-        ImVec4 cv = ui::ToIm(c);
-        const Vec2 pos = worldToRadar(p, cam.pos, cam.yawRad,
+    for (int i = 0; i < 4; ++i) {
+        const float a = i * 1.57079633f;
+        const ImVec2 outer{ origin.x + std::cos(a) * s.radiusPx,
+                            origin.y + std::sin(a) * s.radiusPx };
+        const ImVec2 inner{ origin.x + std::cos(a) * (s.radiusPx - ui::sp(7.0f)),
+                            origin.y + std::sin(a) * (s.radiusPx - ui::sp(7.0f)) };
+        dl->AddLine(inner, outer, ui::withAlpha(p.textSoft, 120), 1.0f);
+    }
+
+    auto drawBlip = [&](Vec3 p3, ImU32 c, float r = 3.0f, float dirRad = 0.0f) {
+        const Vec2 pos = worldToRadar(p3, cam.pos, cam.yawRad,
                                       Vec2{ origin.x, origin.y }, s.radiusPx,
                                       s.range, s.rotateWithCamera);
         const ImVec2 imguiPos{ pos.x, pos.y };
-        dl->AddCircleFilled(imguiPos, r,
-            IM_COL32(cv.x*255, cv.y*255, cv.z*255, cv.w*255));
-        float dx = std::cos(-dirRad) * (r + 6.0f);
-        float dy = std::sin(-dirRad) * (r + 6.0f);
+        dl->AddCircleFilled(imguiPos, r, c, 12);
+        const float dx = std::cos(-dirRad) * (r + 6.0f);
+        const float dy = std::sin(-dirRad) * (r + 6.0f);
         dl->AddLine(imguiPos, ImVec2(imguiPos.x + dx, imguiPos.y + dy),
-            IM_COL32(cv.x*255, cv.y*255, cv.z*255, int(cv.w*180)), 1.5f);
+                    ui::withAlpha(c, 180), 1.5f);
     };
 
-    for (const auto& p : feed.players()) {
-        if (p.isLocal) continue;
-        const core::Color4& col = p.isFriend ? s.friendColor : s.enemyColor;
-        drawBlip(p.origin, col, 3.0f, p.yawRad);
+    for (const auto& pl : feed.players()) {
+        if (pl.isLocal) continue;
+        drawBlip(pl.origin, pl.isFriend ? friendC : enemyC, 3.0f, pl.yawRad);
     }
+
+    // Player pip last so it never disappears under a blip.
+    dl->AddCircleFilled(origin, 3.2f, self, 12);
+    dl->AddCircle(origin, s.radiusPx * .06f, ui::withAlpha(self, 170), 24, 1.0f);
 }
 
 } // namespace krk::features::radar

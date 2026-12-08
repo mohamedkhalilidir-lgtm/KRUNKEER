@@ -53,8 +53,8 @@ Vec2 smoothed(Vec2 current, Vec2 target, float smoothing, float dt) noexcept {
              current.y + (target.y - current.y) * alpha };
 }
 
-void renderFovCircle(const core::AimSettings& s, Vec2 cursor) noexcept {
-    ImDrawList* dl = ImGui::GetForegroundDrawList();
+void renderFovCircle(const core::AimSettings& s, Vec2 cursor, ImDrawList* target) noexcept {
+    ImDrawList* dl = target != nullptr ? target : ImGui::GetForegroundDrawList();
     if (dl == nullptr) return;
     if (!s.showFovCircle) return;
 
@@ -63,16 +63,19 @@ void renderFovCircle(const core::AimSettings& s, Vec2 cursor) noexcept {
                   IM_COL32(c.x*255, c.y*255, c.z*255, c.w*255), 64, 1.5f);
 }
 
-void renderAimTrace(const std::optional<Target>& t, Vec2 cursor, Vec2 smoothedPoint) noexcept {
-    ImDrawList* dl = ImGui::GetForegroundDrawList();
+void renderAimTrace(const std::optional<Target>& t, Vec2 cursor, Vec2 smoothedPoint,
+                    ImDrawList* target) noexcept {
+    ImDrawList* dl = target != nullptr ? target : ImGui::GetForegroundDrawList();
     if (dl == nullptr || !t.has_value()) return;
+
+    const ui::Palette& p = ui::palette();
     ImVec2 cur{ cursor.x, cursor.y };
     ImVec2 sm { smoothedPoint.x, smoothedPoint.y };
     ImVec2 tg { t->screenPos.x, t->screenPos.y };
-    dl->AddLine(cur, sm, IM_COL32(255, 255, 255, 140), 1.0f);
-    dl->AddLine(sm, tg, IM_COL32(120, 220, 255, 180), 1.4f);
-    dl->AddCircleFilled(tg, 4.0f, IM_COL32(255, 80, 80, 220));
-    dl->AddCircleFilled(cur, 2.5f, IM_COL32(255, 255, 255, 220));
+    dl->AddLine(cur, sm, IM_COL32(243, 236, 228, 120), 1.0f);
+    dl->AddLine(sm, tg, IM_COL32(214, 154, 62, 190), 1.4f);
+    dl->AddCircleFilled(tg, 4.0f, p.err);
+    dl->AddCircleFilled(cur, 2.5f, p.text);
 }
 
 } // namespace krk::features::aim

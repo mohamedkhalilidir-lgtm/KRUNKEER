@@ -56,6 +56,10 @@ EspFrame build(const data::MockGameFeed& feed,
                const core::EspSettings& s,
                Vec2 viewport);
 
-void render(const EspFrame& frame, const core::EspSettings& s) noexcept;
+// `target` lets the host route the live pass behind the settings shell; by
+// default the pass paints over everything, which is what an in-game overlay
+// wants when no shell is open.
+void render(const EspFrame& frame, const core::EspSettings& s,
+            ImDrawList* target = nullptr) noexcept;
 
 } // namespace krk::features::esp

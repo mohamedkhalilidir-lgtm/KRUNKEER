@@ -123,11 +123,11 @@ Logs go to `%APPDATA%\KRUNKEER\logs\krunkeer.log` and to the console when one
 is attached. `assets/sample_profile.json` is a reference profile. Hotkeys
 default to:
 
-- `F1`         — toggle overlay
+- `F1`         — open/close the menu
 - `F2`         — toggle ESP
 - `F3`         — toggle aim-assist
 - `F4`         — toggle radar
-- `INS`        — toggle settings window
+- `INS`        — open/close the menu
 - `END`        — exit cleanly
 
 ## Privacy
